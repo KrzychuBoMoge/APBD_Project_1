@@ -8,29 +8,26 @@ namespace APBD.System;
 public class SystemLoan
 {
     private const int penalty = 5; //per day
-    private Student student;
-    private Employee employee;
-    private Equipment equipment;
-    private DateTime date;
-    private int days;
-    private static List<SystemLoan> loans = new List<SystemLoan>();
+    
+    private static List<LoanData> loans = new List<LoanData>();
     public void Loan(Student student, Employee employee, Equipment equipment, DateTime startDate, int days)
     {
         checkStudentLoans(student);
         checkEmployeeLoans(employee);
         equipment.SetobjectStatus(Status.borrowed);
-        this.student = student;
-        this.employee = employee;
-        this.equipment = equipment;
-        date = startDate;
-        this.days = days;
-        loans.Add(this);
+        LoanData loanData = new LoanData();
+        loanData.setStudent(student);
+        loanData.setEmployee(employee);
+        loanData.setEquipment(equipment);
+        loanData.setStartDate(startDate);
+        loanData.setDays(days);
+        loans.Add(loanData);
     }
 
     private static void checkEmployeeLoans(Employee employee)
     {
         int loansCount = 0;
-        foreach (SystemLoan loan in loans)
+        foreach (LoanData loan in loans)
             if (loan.getEmployee().Equals(employee))
                 loansCount++;
         if (loansCount >= 5)
@@ -40,7 +37,7 @@ public class SystemLoan
     private static void checkStudentLoans(Student student)
     {
         int loansCount = 0;
-        foreach (SystemLoan loan in loans)
+        foreach (LoanData loan in loans)
             if (loan.getStudent().Equals(student))
                 loansCount++;
         if (loansCount >= 2)
@@ -49,56 +46,56 @@ public class SystemLoan
 
     public void returned(Equipment equipment)
     {
-        bool finded = false;
-        SystemLoan oldLoan = null;
-        foreach (SystemLoan loan in loans)
+        LoanData oldLoan = null;
+        foreach (LoanData loan in loans)
         {
             if (loan.getEquipment().Equals(equipment))
             {
-                int overtime = -1*(DateTime.Today - loan.getDate().AddDays(loan.getDays())).Days;
-                if (overtime > 0 )
-                {
-                    Console.WriteLine(loan.getStudent().getName() + " " + loan.getStudent().getSurname() 
-                                      + " didn't return on time. Penalty: " 
-                                      + penalty*(loan.getDays()));
-                }
-                loan.getEquipment().SetobjectStatus(Status.ready);
-                Console.WriteLine(equipment.getName() + " returned.");
                 oldLoan = loan;
-                finded  = true;
+                break;
             }
+            
         }
-        loans.Remove(oldLoan);
-        if (!finded)
+
+        if (oldLoan == null)
             throw new EquipmentNotFoundException(equipment.getEquipmentType() + " not found");
+        int overtime = -1*(DateTime.Today - oldLoan.getDate().AddDays(oldLoan.getDays())).Days;
+        if (overtime > 0 )
+        {
+            Console.WriteLine(oldLoan.getStudent().getName() + " " + oldLoan.getStudent().getSurname() 
+                              + " didn't return on time. Penalty: " 
+                              + penalty*(oldLoan.getDays()));
+        }
+        oldLoan.getEquipment().SetobjectStatus(Status.ready);
+        Console.WriteLine(equipment.getName() + " returned.");
+        loans.Remove(oldLoan);
+            
     }
 
-    private Student getStudent()
-    {
-        return student;
-    }
     
-    private Employee getEmployee(){
-        return employee;}
-
-    private Equipment getEquipment()
-    {
-        return equipment;
-    }
-    private int getDays(){
-        return days;}
-    private DateTime getDate(){
-        return date;}
 
     public void loanRaport(Student student)
     {
-        foreach (SystemLoan loan in loans)
+        Console.WriteLine("---"+student.getName() + " " +  student.getSurname() + "---");
+        foreach (LoanData loan in loans)
             if (loan.getStudent().Equals(student))
             {
-                Console.WriteLine(loan.getEquipment().getObjectId() + " | " +
-                                  loan.getEquipment().getName() + " | " +
-                                  loan.getDate() + " | " + 
-                                  "days: " + loan.getDays());
+                Console.WriteLine(loan);
             }
+    }
+
+    public void showExpiredLoans()
+    {
+        Console.WriteLine("---Expired Loans---");
+
+        foreach (LoanData loan in loans)
+            if ((DateTime.Today - loan.getDate().AddDays(loan.getDays())).Days > 0)
+                Console.WriteLine(loan);
+    }
+
+    public void showAllLoans()
+    {   Console.WriteLine("---All Loans---");
+        foreach (LoanData loan in loans)
+            Console.WriteLine(loan);
     }
 }

@@ -50,3 +50,17 @@ service.loan("Adam Jakubiak",
     5);
 
 service.showLoans("Adam Jakubiak");
+
+service.loan("Jakub Jakubiak", 
+    "Adam Nowak", 
+    1, 
+    DateTime.Today, 
+    5);
+
+service.showExpiredLoans();
+
+service.showAllLoans();
+
+service.returned(0);
+service.returned(1);
+service.showAllLoans();

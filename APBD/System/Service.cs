@@ -164,4 +164,14 @@ public class Service
         
         SystemLoan.loanRaport(student);
     }
+
+    public void showExpiredLoans()
+    {
+        SystemLoan.showExpiredLoans();
+    }
+
+    public void showAllLoans()
+    {
+        SystemLoan.showAllLoans();
+    }
 }
