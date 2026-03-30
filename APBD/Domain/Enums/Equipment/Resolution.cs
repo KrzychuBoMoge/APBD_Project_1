@@ -2,7 +2,7 @@ namespace APBD.Domain.Enums;
 
 public enum Resolution
 {
-    Unidentify,
+    Unknow,
     HD,
     FullHD,
     _2K,
