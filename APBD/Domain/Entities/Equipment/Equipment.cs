@@ -38,4 +38,14 @@ public abstract class Equipment
     {
         this.equipmentType = equipmentType;
     }
+    
+    public EquipmentType getEquipmentType()
+    {
+        return equipmentType;
+    }
+
+    public Status getStatus()
+    {
+        return objectStatus;
+    }
 }

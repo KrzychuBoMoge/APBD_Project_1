@@ -26,4 +26,18 @@ public abstract class User
     {
         this.userType = userType;
     }
+
+    public String getName()
+    {
+        return name;
+    }
+    public String getSurname(){
+        return surname;
+        
+    }
+
+    public UserType getUserType()
+    {
+        return userType;
+    }
 }

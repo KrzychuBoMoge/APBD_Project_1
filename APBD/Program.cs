@@ -16,3 +16,13 @@ service.createProjector("Sony");
 service.createProjector("Sony", Resolution._4K, ProjectorTechnology.LCOS);
 service.createCamera("Microsoft");
 service.createCamera("Microsoft", Resolution._4K, true);
+
+service.GetEquipments();
+
+service.loan("Jakub Jakubiak", 
+    "Adam Nowak", 
+    0, 
+    DateTime.Today, 
+    5);
+
+service.GetAvailableEquipments();
