@@ -26,3 +26,27 @@ service.loan("Jakub Jakubiak",
     5);
 
 service.GetAvailableEquipments();
+
+service.returned(0);
+
+service.GetAvailableEquipments();
+
+service.loan("Adam Jakubiak", 
+    "Adam Nowak", 
+    0, 
+    new DateTime(2026,3,25), 
+    5);
+
+service.returned(0);
+
+service.disableEquipment(0);
+
+service.enableEquipment(0);
+
+service.loan("Adam Jakubiak", 
+    "Adam Nowak", 
+    0, 
+    new DateTime(2026,3,25), 
+    5);
+
+service.showLoans("Adam Jakubiak");

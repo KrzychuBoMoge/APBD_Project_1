@@ -124,4 +124,44 @@ public class Service
         }
         throw new UserNotFoundException("User " + name + " " + surname + " not found");
     }
+
+    public void returned(int i)
+    {
+        foreach (Equipment e in equipments)
+            if (e.getObjectId().Equals(i))
+            {
+                SystemLoan.returned(e);
+            }
+    }
+
+    public void disableEquipment(int id)
+    {
+        foreach (Equipment e in equipments)
+        {
+            if (e.getObjectId().Equals(id))
+            {
+                if (!e.getStatus().Equals(Status.borrowed))
+                    e.SetobjectStatus(Status.disabled);
+                else
+                    throw new IllegalStatusChangeException();
+            }
+        }
+    }
+
+    public void enableEquipment(int id)
+    {
+        foreach (Equipment e in equipments)
+            if (e.getObjectId().Equals(id))
+                e.SetobjectStatus(Status.ready);
+    }
+
+    public void showLoans(string studentName)
+    {
+        var s = studentName.Split(' ');
+        String sName = s[0];
+        String sSurname = s[1];
+        Student student = (Student) findUser(sName, sSurname, UserType.student);
+        
+        SystemLoan.loanRaport(student);
+    }
 }
