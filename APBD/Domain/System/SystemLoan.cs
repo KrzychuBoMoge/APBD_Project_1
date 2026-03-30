@@ -5,7 +5,8 @@ namespace APBD.System;
 
 public class SystemLoan
 {
-    public void Loan(Student student, Equipment equipment, DateTime startDate, int days)
+    
+    public void Loan(Student student, Employee employee, Equipment equipment, DateTime startDate, int days)
     {
         
     }

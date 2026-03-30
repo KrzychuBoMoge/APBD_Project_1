@@ -1,19 +1,18 @@
-﻿using APBD.Domain.Entities.Equipment;
-using APBD.Domain.Enums;
-using APBD.Entities;
+﻿using APBD.Domain.Enums;
+using APBD.System;
 
-new Laptop("Dell");
-new Laptop("Dell");
-new Laptop("Dell");
-Projectior projectior = new Projectior("HP");
-Camera Camera = new Camera("Camera", Resolution.FullHD, true);
-Projectior projectior2 = new Projectior("Sony", Resolution._4K, ProjectorTechnology.LCOS);
+Service service = new Service();
 
-Console.WriteLine(projectior.getObjectId().ToString());
+service.createEmployee("Adam", "Nowak");
+service.createEmployee("Dawid", "Nowak");
 
-Console.WriteLine(Camera.getResolution().ToString());
-Console.WriteLine(Camera.getObjectId().ToString());
+service.createStudent("Jakub", "Jakubiak");
+service.createStudent("Adam", "Jakubiak");
+service.createStudent("Dawid", "Jakubiak");
 
-Console.WriteLine(projectior2.getObjectId().ToString());
-Console.WriteLine(projectior2.getResolution().ToString());
-Console.WriteLine(projectior2.getObjectId().ToString());
+service.createLaptop("Dell");
+service.createLaptop("Lenovo", "7dkkem329", "LAP001");
+service.createProjector("Sony");
+service.createProjector("Sony", Resolution._4K, ProjectorTechnology.LCOS);
+service.createCamera("Microsoft");
+service.createCamera("Microsoft", Resolution._4K, true);
