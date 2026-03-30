@@ -10,10 +10,13 @@ public class SystemLoan
     private const int penalty = 5; //per day
     
     private static List<LoanData> loans = new List<LoanData>();
+    private static List<LoanData> oldLoans = new List<LoanData>();
     public void Loan(Student student, Employee employee, Equipment equipment, DateTime startDate, int days)
     {
         checkStudentLoans(student);
         checkEmployeeLoans(employee);
+        if (equipment.getStatus().Equals(Status.borrowed) || equipment.getStatus().Equals(Status.disabled))
+            throw new EquipmentExcludedFromRental();
         equipment.SetobjectStatus(Status.borrowed);
         LoanData loanData = new LoanData();
         loanData.setStudent(student);
@@ -68,6 +71,7 @@ public class SystemLoan
         }
         oldLoan.getEquipment().SetobjectStatus(Status.ready);
         Console.WriteLine(equipment.getName() + " returned.");
+        oldLoans.Add(oldLoan);
         loans.Remove(oldLoan);
             
     }
@@ -94,8 +98,11 @@ public class SystemLoan
     }
 
     public void showAllLoans()
-    {   Console.WriteLine("---All Loans---");
+    {   Console.WriteLine("---Active Loans---");
         foreach (LoanData loan in loans)
+            Console.WriteLine(loan);
+        Console.WriteLine("---Old Loans---");
+        foreach (LoanData loan in oldLoans)
             Console.WriteLine(loan);
     }
 }

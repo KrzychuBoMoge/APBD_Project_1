@@ -1,4 +1,6 @@
-﻿using APBD.Domain.Enums;
+﻿using System.Diagnostics;
+using APBD.Domain.Enums;
+using APBD.Domain.Exception;
 using APBD.System;
 
 Service service = new Service();
@@ -17,50 +19,24 @@ service.createProjector("Sony", Resolution._4K, ProjectorTechnology.LCOS);
 service.createCamera("Microsoft");
 service.createCamera("Microsoft", Resolution._4K, true);
 
-service.GetEquipments();
-
 service.loan("Jakub Jakubiak", 
     "Adam Nowak", 
     0, 
     DateTime.Today, 
     5);
-
-service.GetAvailableEquipments();
-
-service.returned(0);
-
-service.GetAvailableEquipments();
-
-service.loan("Adam Jakubiak", 
-    "Adam Nowak", 
-    0, 
-    new DateTime(2026,3,25), 
-    5);
-
-service.returned(0);
-
-service.disableEquipment(0);
-
-service.enableEquipment(0);
-
-service.loan("Adam Jakubiak", 
-    "Adam Nowak", 
-    0, 
-    new DateTime(2026,3,25), 
-    5);
-
-service.showLoans("Adam Jakubiak");
-
-service.loan("Jakub Jakubiak", 
-    "Adam Nowak", 
-    1, 
-    DateTime.Today, 
-    5);
-
-service.showExpiredLoans();
-
-service.showAllLoans();
+try
+{
+    service.loan("Jakub Jakubiak",
+        "Adam Nowak",
+        0,
+        DateTime.Today,
+        5);
+}
+catch (EquipmentExcludedFromRental e)
+{
+    Console.WriteLine("Equipment excluded from rental");
+}
 
 service.returned(0);
-service.returned(1);
+
 service.showAllLoans();
