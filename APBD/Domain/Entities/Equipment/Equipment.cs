@@ -8,6 +8,7 @@ public abstract class Equipment
     private int objectId;
     private string name;
     private Status objectStatus = Status.ready;
+    private EquipmentType equipmentType;
     public Equipment(String name)
     {
         objectId = getID();
@@ -31,5 +32,10 @@ public abstract class Equipment
     
     public String getName(){
         return name;
+    }
+    
+    protected void setEquipmentType(EquipmentType equipmentType)
+    {
+        this.equipmentType = equipmentType;
     }
 }

@@ -8,12 +8,13 @@ public class Camera : Equipment
     private bool hasMicrophone  = false;
     public Camera(string name) : base(name)
     {
-        
+        setEquipmentType(EquipmentType.Camera);
     }
 
      
     public Camera(String name, Resolution resolution, bool hasMicrophone) : base(name)
     {
+        setEquipmentType(EquipmentType.Camera);
         this.resolution = resolution;
         this.hasMicrophone = hasMicrophone;
     }

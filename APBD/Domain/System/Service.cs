@@ -6,6 +6,7 @@ namespace APBD.System;
 
 public class Service
 {
+    List<Equipment> equipments;
     public void createStudent(string name, string surname)
     {
         new Student(name, surname);    
@@ -19,22 +20,25 @@ public class Service
 
     public void createLaptop(String name)
     {
-        new Laptop(name);
+        Laptop eq = new Laptop(name);
+        equipments.Add(eq);
     }
 
     public void createLaptop(String name, String serialNumber, String inventoryNumber)
     {
-        new Laptop(name, serialNumber, inventoryNumber);
+        Laptop eq = new Laptop(name, serialNumber, inventoryNumber);
+        equipments.Add(eq);
     }
 
     public void createProjector(string name)
     {
-        new Projectior(name);
+        Projector eq = new Projector(name);
+        equipments.Add(eq);
     }
 
     public void createProjector(String name, Resolution resolution, ProjectorTechnology projectorTechnology)
     {
-        new Projectior(name, resolution, projectorTechnology);
+        new Projector(name, resolution, projectorTechnology);
     }
 
     public void createCamera(string name, Resolution resolution, bool hasMicrophone)
@@ -45,5 +49,8 @@ public class Service
     public void createCamera(String name)
     {
         new Camera(name);
+    }
+    public List<Equipment> GetEquipments(){
+        return equipments;
     }
 }

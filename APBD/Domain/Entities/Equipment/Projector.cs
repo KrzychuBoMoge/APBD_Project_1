@@ -2,17 +2,19 @@ using APBD.Domain.Enums;
 
 namespace APBD.Domain.Entities.Equipment;
 
-public class Projectior : Equipment
+public class Projector : Equipment
 {
     private readonly Resolution resolution = Resolution.Unknow;
     private readonly ProjectorTechnology technology = ProjectorTechnology.Uknow;
 
-    public Projectior(string name) : base(name)
+    public Projector(string name) : base(name)
     {       
+        setEquipmentType(EquipmentType.Projector);
     }
 
-    public Projectior(String name, Resolution resolution, ProjectorTechnology technology) : base(name)
+    public Projector(String name, Resolution resolution, ProjectorTechnology technology) : base(name)
     {
+        setEquipmentType(EquipmentType.Projector);
         this.resolution = resolution;
         this.technology =  technology;
     }
